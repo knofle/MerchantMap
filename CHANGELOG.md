@@ -1,5 +1,15 @@
 # Merchant Map
 
+## 1.2.5
+
+- Felcloth and Gromsblood no longer get a reagent search button: Vi'el only sells them in limited stock.
+- Pexmit's tooltip now says where he's usually found, and his map pin shows all 7 spots he can spawn at in Dae'gun.
+- Updated vendor data:
+  - New: Naria, Arondel and Kerelle (food and drink), quartermaster Justine Kai, and Hamur (repairs).
+  - More items for Maralus, Dala Fairmaw, Molkar and a few others.
+  - The vendors in Dalaran Crater are shown for the Alliance only, and Qujo for the Horde only. Gur'dok is shown for both factions.
+  - Removed Brother Zendraas, who isn't in the game.
+
 ## 1.2.4
 
 - Vendor-Tron 1000 and Super-Seller 680 in Desolace now say they travel with a caravan and are only at their spot while it stops there.
@@ -35,8 +45,4 @@
   - 3 more bankers, 4 more innkeepers, Auctioneer Quickcoin in the Barrens and Master Mycologist Shurome in Felwood.
   - Now shown for both factions: Mika Darby, Gilliwigs, Xaphod Bizznox, several vendors in Mount Hyjal, and the mining and fishing trainers Grungle and Krix.
 
-## 1.2.0
-
-- The window's title now shows the version number.
-- Fixed a Lua error when resizing the window with the mouse over an item.
 

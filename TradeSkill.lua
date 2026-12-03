@@ -55,14 +55,18 @@ local function CreateButton(slot)
 end
 
 -- Reagents only sold in limited stock (like Rugged Leather) get no button: they can't be counted on.
--- Classic data has no stock counts, so vendors known to sell only limited stock are listed here.
-local LIMITED_VENDORS = { [14846] = true } -- Lhara, Darkmoon Faire
+-- Classic data has no stock counts, so vendors known to sell limited stock are listed here:
+-- true for all they sell, or just those items.
+local LIMITED_VENDORS = {
+    [14846] = true, -- Lhara, Darkmoon Faire
+    [16015] = { [14256] = true, [8846] = true }, -- Vi'el: Felcloth, Gromsblood
+}
 
 local function Unlimited(itemID)
     local item = MM.db.items[itemID]
     for key, offer in pairs(item and item.vendors or {}) do
-        local npcID = tonumber(tostring(key):match("^%d+"))
-        if not (offer.limited or LIMITED_VENDORS[npcID]) then return true end
+        local limited = LIMITED_VENDORS[tonumber(tostring(key):match("^%d+"))]
+        if not (offer.limited or limited == true or (limited and limited[itemID])) then return true end
     end
 end
 
