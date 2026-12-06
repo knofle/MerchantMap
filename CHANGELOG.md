@@ -1,5 +1,9 @@
 # Merchant Map
 
+## 1.2.6
+
+- Fixed vendors on Zephras Isle saying "Not on this continent" while you're there.
+
 ## 1.2.5
 
 - Felcloth and Gromsblood no longer get a reagent search button: Vi'el only sells them in limited stock.
@@ -37,12 +41,5 @@
   - 65 more vendors and 71 more trainers, flight masters and other service NPCs checked in game, among them the vendors and flight master Fayran Elthas in Mount Hyjal.
   - Also new: Pexmit and innkeeper Ortak Lomgok in Mount Hyjal, and journeyman blacksmith Gur'dok.
   - Gilliwigs is shown for the Alliance only again.
-
-## 1.2.1
-
-- Updated vendor data:
-  - 13 more vendors, among them Jenna the Mustard Queen in Stranglethorn Vale, a bartender and a chef in the Wetlands, Zippie Fizzbolt the Everlook Quartermaster, Dala Fairmaw the Quartermaster in Mount Hyjal, and Dorb's rare goods.
-  - 3 more bankers, 4 more innkeepers, Auctioneer Quickcoin in the Barrens and Master Mycologist Shurome in Felwood.
-  - Now shown for both factions: Mika Darby, Gilliwigs, Xaphod Bizznox, several vendors in Mount Hyjal, and the mining and fishing trainers Grungle and Krix.
 
 

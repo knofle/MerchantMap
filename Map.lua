@@ -1087,11 +1087,29 @@ function MM:SetWaypoint(vendor, name)
     end
 end
 
+-- The largest map you're on: your continent, or for places outside one (like Zephras Isle, whose
+-- continent map doesn't hold you) the highest of your map's parents that still does
+local function PlayerArea()
+    local playerMap = C_Map.GetBestMapForUnit("player")
+    if not playerMap then return end
+    local continent = Ancestor(playerMap, Enum.UIMapType.Continent)
+    local pos = continent and C_Map.GetPlayerMapPosition(continent, "player")
+    if pos then return continent, pos end
+    local mapID, depth, area = playerMap, 0, nil
+    while mapID and mapID ~= 0 and depth < 10 do
+        local here = C_Map.GetPlayerMapPosition(mapID, "player")
+        if not here then break end
+        area, pos = mapID, here
+        local info = C_Map.GetMapInfo(mapID)
+        mapID = info and info.parentMapID
+        depth = depth + 1
+    end
+    return area, pos
+end
+
 -- Closest of the keys (NPC key -> value) on your continent. skip(value) leaves some out.
 local function ClosestNPC(keys, skip)
-    local playerMap = C_Map.GetBestMapForUnit("player")
-    local continent = playerMap and Ancestor(playerMap, Enum.UIMapType.Continent)
-    local pos = continent and C_Map.GetPlayerMapPosition(continent, "player")
+    local continent, pos = PlayerArea()
     if not pos then return end
     local width, height = C_Map.GetMapWorldSize(continent)
     if not width or width == 0 then return end
