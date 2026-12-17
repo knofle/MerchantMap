@@ -859,6 +859,23 @@ local function NearbyPos(vendor, mapID)
     return (cx - rect[1]) / rect[2], (cy - rect[3]) / rect[4]
 end
 
+-- OpenMap's stitched map shows every zone around the one underneath it (mapID), so vendors past that
+-- map's edges are placed through its API, on the vendor's map or the first parent it knows
+local function StitchedPos(vendor, mapID)
+    local api = OpenMapAPI
+    if not (api and api.IsStitched and api.IsStitched() and vendor.mapID) then return end
+    local m, depth = vendor.mapID, 0
+    while m and m ~= 0 and depth < 10 do
+        local x, y = PosOnMap(vendor, m)
+        local u, v
+        if x then u, v = api.WorldFromMap(m, x, y) end
+        if u then return api.MapFromWorld(mapID, u, v) end
+        local info = C_Map.GetMapInfo(m)
+        m = info and info.parentMapID
+        depth = depth + 1
+    end
+end
+
 function Provider:RefreshAllData()
     markedPin = nil -- its pin is about to be released
     SetHovered(nil)
@@ -870,10 +887,14 @@ function Provider:RefreshAllData()
     MM.pinned = PinnedVendors()
     for key in pairs(MM.pinned) do
         local vendor = MM:GetNPC(key)
-        local x, y
-        if vendor then x, y = PosOnMap(vendor, mapID) end
-        if not x and vendor then x, y = NearbyPos(vendor, mapID) end
-        if x and x >= 0 and x <= 1 and y >= 0 and y <= 1 then
+        local x, y, stitched
+        if vendor then
+            x, y = StitchedPos(vendor, mapID)
+            stitched = x ~= nil
+            if not x then x, y = PosOnMap(vendor, mapID) end
+            if not x then x, y = NearbyPos(vendor, mapID) end
+        end
+        if x and (stitched or (x >= 0 and x <= 1 and y >= 0 and y <= 1)) then
             map:AcquirePin(PIN, key, vendor, PinState(key, vendor), x, y)
         end
     end

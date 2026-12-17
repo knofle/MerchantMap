@@ -1,5 +1,13 @@
 # Merchant Map
 
+## 1.2.7
+
+- With OpenMap, vendor pins no longer go missing as you zoom in, like those in Orgrimmar's Cleft of Shadow.
+- Updated vendor data:
+  - 17 more vendors checked in game, among them Meilosh, Vi'el, Caretaker Alen, Magnus Frostwake, Master Smith Burninate and the honor vendors in Orgrimmar.
+  - More items that need a reputation standing are marked.
+  - New: flight masters Bluebell, Gretchen Mayberry and Grakna, and Kaylaena Springwhisper. Kurll is now listed as an innkeeper.
+
 ## 1.2.6
 
 - Fixed vendors on Zephras Isle saying "Not on this continent" while you're there.
@@ -34,12 +42,5 @@
   - Arille Azuregaze, Aemara and Paige are shown for the Alliance only.
   - Vendors that only stand in one place, like those in Redridge and the city recipe vendors, no longer say they have more than one spawn.
 
-## 1.2.2
-
-- Vendors that walk around or spawn in more than one place, like Zixil and Pexmit, now say so in item and map pin tooltips. Hovering their map pin shows their patrol route as a line, or their spawn spots as dots. Items with a single vendor show "Only sold by".
-- Updated vendor data:
-  - 65 more vendors and 71 more trainers, flight masters and other service NPCs checked in game, among them the vendors and flight master Fayran Elthas in Mount Hyjal.
-  - Also new: Pexmit and innkeeper Ortak Lomgok in Mount Hyjal, and journeyman blacksmith Gur'dok.
-  - Gilliwigs is shown for the Alliance only again.
 
 
